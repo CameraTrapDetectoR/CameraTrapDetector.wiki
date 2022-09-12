@@ -30,4 +30,4 @@ The only argument you *must* specify is the location of your images. Click the *
 
 ### Set other model arguments  
 
-
+You are technically able to run the model with all other arguments set at default values. However, we encourage you to carefully consider your research questions and thoughtfully set the remaining [model arguments](https://github.com/CameraTrapDetectoR/CameraTrapDetectoR/wiki/Function-Arguments).   
