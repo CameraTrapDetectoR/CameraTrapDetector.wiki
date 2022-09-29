@@ -1,13 +1,13 @@
 ## Installation
 Run the following line of code in your R console to install CameraTrapDetectoR:  
 ```
-install_github("CameraTrapDetectoR/CameraTrapDetectoR")  
+remotes::install_github("CameraTrapDetectoR/CameraTrapDetectoR")  
 ```
 If you run into issues using `remotes`, try installing via Github with `devtools`:  
 
 ```
 if (!require('devtools')) install.packages('devtools')  
-devtools::install_github("https://github.com/CameraTrapDetectoR/CameraTrapDetectoR.git")
+devtools::install_github("CameraTrapDetectoR/CameraTrapDetectoR")
 ```
 Agree to update all necessary packages. 
 
@@ -50,6 +50,12 @@ install_dependencies()
 ## Troubleshooting  
 ### Update R  
 You need to be running R version 4.1 or higher for this package to work. If you are unsure of your R version, type `R.Version()` into the console. Update if necessary.  
+
+### Force install
+Currently, if 32-bit and 64-bit versions of R are installed, it seems devtools tries to build for both of them. This yields a `loading failed for 'i386'` error. To force building the package for your currently running R version use the INSTALL_opts argument of install_github:
+```
+devtools::install_github("CameraTrapDetectoR/CameraTrapDetectoR", INSTALL_opts=c("--no-multiarch"))
+```
   
 ### Install Microsoft Visual C++ on Windows operating systems  
 You can [install Microsoft Visual C++ from here](https://docs.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022). It is free and allows the deep learning packages to work on Windows computers. It is installed like normal software, just follow the guidance in the prompts
