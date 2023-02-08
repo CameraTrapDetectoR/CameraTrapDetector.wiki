@@ -7,5 +7,5 @@ CameraTrapDetectoR depends on packages in the [torch mlverse](https://torch.mlve
 remove.packages(c("torch", "torchvision", "torchvisionlib"))
 install.packages(c("torch", "torchvision", "torchvisionlib"))
 ```
-  
-  
+
+Start a new R session and resume CameraTrapDetectoR workflow.   
