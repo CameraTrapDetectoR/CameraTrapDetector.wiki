@@ -15,15 +15,14 @@ Agree to update all necessary packages.
 If you could not install package from github, follow these instructions to install from source
 
 ### Download CameraTrapDetectoR
-This [link](https://github.com/CameraTrapDetectoR/CameraTrapDetectoR/blob/main/CameraTrapDetectoR_0.2.0.zip) holds the latest version of the package. DO NOT unzip this folder. 
+This [link](https://github.com/CameraTrapDetectoR/CameraTrapDetectoR/blob/main/CameraTrapDetectoR_0.3.0.zip) holds the latest version of the package. DO NOT unzip this folder. 
 
 ### Install dependencies
 Copy this code and paste it into your console. It will install all necessary R packages
 ```
-install_dependencies <-function(packages=c('torchvision', 'torch', 'magick', 
-                                           'shiny', 'shinyFiles', 'shinyBS', 
-                                           'shinyjs', 'rappdirs', 'fs', 'sf', 
-					   'operators', 'torchvisionlib')) {
+install_dependencies <-function(packages=c('torchvision', 'torch', 'magick', 'googledrive', 'shiny', 
+                                           'shinyFiles', 'shinyBS', 'shinyjs', 'rappdirs', 'fs', 
+                                           'sf', 'operators', 'torchvisionlib', 'exifr')) {
   cat(paste0("checking package installation on this computer"))
   libs<-unlist(list(packages))
   req<-unlist(lapply(libs,require,character.only=TRUE))
