@@ -1,10 +1,5 @@
 ## Installation
-Run the following line of code in your R console to install CameraTrapDetectoR:  
-```
-remotes::install_github("CameraTrapDetectoR/CameraTrapDetectoR")  
-```
-If you run into issues using `remotes`, try installing via Github with `devtools`:  
-
+Run the following lines of code in your R console to install CameraTrapDetectoR:  
 ```
 if (!require('devtools')) install.packages('devtools')  
 devtools::install_github("CameraTrapDetectoR/CameraTrapDetectoR")
