@@ -41,17 +41,7 @@ install_dependencies()
 - Click `Browse` and navigate to the zip file that you just downloaded. 
 - click `install`
 
-## Troubleshooting  
-### Update R  
-You need to be running R version 4.1 or higher for this package to work. If you are unsure of your R version, type `R.Version()` into the console. Update if necessary.  
-
-### Force install
-Currently, if 32-bit and 64-bit versions of R are installed, it seems devtools tries to build for both of them. This yields a `loading failed for 'i386'` error. To force building the package for your currently running R version use the INSTALL_opts argument of install_github:
-```
-devtools::install_github("CameraTrapDetectoR/CameraTrapDetectoR", INSTALL_opts=c("--no-multiarch"))
-```
-
-### Install for remote instance  
+## Install for remote instance  
   
 If you are using CameraTrapDetectoR in an HPC environment, you may need to perform some additional steps for proper installation.  
 1. Write an .Renviron file that updates your package libraries inside your project directory, such as the following:
@@ -66,9 +56,19 @@ Make sure to set your cache directory, since this will house downloaded model we
 2. Launch R >=4.1.0 from your project directory
 3. Try the basic installation instructions. Depending on on your existing R environment, you may need to update some additional packages. Follow the instructions to install from source for packages listed in your traceback should an error occur. During testing in a R 4.2.0 environment, these are the packages we had to update by installing from source in an interactive RStudio session: [udunits2](https://cran.r-project.org/web/packages/udunits2/index.html), [rlang v1.0.6](https://cran.r-project.org/web/packages/rlang/index.html), [lifecycle v1.0.3](https://cran.r-project.org/web/packages/lifecycle/index.html), [pkgload v1.3.2](https://cran.r-project.org/web/packages/pkgload/index.html).
 4. Load CameraTrapDetectoR with the following code: `library(CameraTrapDetectoR)`. Respond "Yes" to the prompt to download additional torch software.
+5. Initiate a test model run to confirm model weights will download. We needed to remove and reinstall `gargle` in order for CameraTrapDetectoR to recognize credentials linking to model weight files.  
 
 You should now be able to run CameraTrapDetectoR in your remote environment!  
 
+## Troubleshooting  
+### Update R  
+You need to be running R version 4.1 or higher for this package to work. If you are unsure of your R version, type `R.Version()` into the console. Update if necessary.  
+
+### Force install
+Currently, if 32-bit and 64-bit versions of R are installed, it seems devtools tries to build for both of them. This yields a `loading failed for 'i386'` error. To force building the package for your currently running R version use the INSTALL_opts argument of install_github:
+```
+devtools::install_github("CameraTrapDetectoR/CameraTrapDetectoR", INSTALL_opts=c("--no-multiarch"))
+```
   
 ### Install Microsoft Visual C++ on Windows operating systems  
 You can [install Microsoft Visual C++ from here](https://docs.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022). It is free and allows the deep learning packages to work on Windows computers. It is installed like normal software, just follow the guidance in the prompts
