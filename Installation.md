@@ -68,6 +68,9 @@ cd ImageMagick-7.1.0-62        # navigate to unpacked folder; last two numbers m
 make                           # install ImageMagick
 make install
 
+export PKG_CONFIG_PATH=/path/to/R/lib/magick/lib/pkgconfig
+export LD_LIBRARY_PATH=/path/to/R/lib/magick/lib
+
 cd ..                          # navigate back to R lib dir
 module load git                # load git module if not already loaded
 git clone https://github.com/ropensci/magick   # clone repo to allow R to find ImageMagick
@@ -75,7 +78,6 @@ module load r/4.2              # load r module if not already loaded
 R CMD INSTALL magick           
 
 ```
-
 
 5. Load CameraTrapDetectoR with the following code: `library(CameraTrapDetectoR)`. Respond "Yes" to the prompt to download additional torch software.
 6. Initiate a test model run to confirm model weights will download. We needed to remove and reinstall `gargle` in order for CameraTrapDetectoR to recognize credentials linking to model weight files.  
