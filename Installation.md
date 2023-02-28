@@ -68,6 +68,11 @@ cd ImageMagick-7.1.0-62        # navigate to unpacked folder; last two numbers m
 make                           # install ImageMagick
 make install
 
+cd ..                          # navigate back to R lib dir
+module load git                # load git module if not already loaded
+git clone https://github.com/ropensci/magick   # clone repo to allow R to find ImageMagick
+module load r/4.2              # load r module if not already loaded
+R CMD INSTALL magick           
 
 ```
 
