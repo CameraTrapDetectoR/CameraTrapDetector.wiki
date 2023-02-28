@@ -56,8 +56,24 @@ Make sure to set your cache directory, since this will house downloaded model we
 2. Launch R >=4.1.0 from your project directory
 3. Try the basic installation instructions. Depending on on your existing R environment, you may need to update some additional packages. Follow the instructions to install from source for packages listed in your traceback should an error occur. During testing in a R 4.2.0 environment, these are the packages we had to update by installing from source in an interactive RStudio session: [udunits2](https://cran.r-project.org/web/packages/udunits2/index.html), [rlang v1.0.6](https://cran.r-project.org/web/packages/rlang/index.html), [lifecycle v1.0.3](https://cran.r-project.org/web/packages/lifecycle/index.html), [pkgload v1.3.2](https://cran.r-project.org/web/packages/pkgload/index.html).
     * Note: if you need to install CameraTrapDetectoR or other packages from source, use *.tar.gz* files instead of *.zip* files   
-4. Load CameraTrapDetectoR with the following code: `library(CameraTrapDetectoR)`. Respond "Yes" to the prompt to download additional torch software.
-5. Initiate a test model run to confirm model weights will download. We needed to remove and reinstall `gargle` in order for CameraTrapDetectoR to recognize credentials linking to model weight files.  
+4. Follow these instructions to build the `magick` package from source. During testing, we found conventional installation worked when running RStudio remotely, but not when running CameraTrapDetectoR through a batch job or in the console:
+    * Download [ImageMagick.tar.gz](https://imagemagick.org/script/advanced-linux-installation.php) and move it into your R library on HPC
+    * In the command line, navigate to that library and follow the code below:  
+
+``` 
+tar xvzf ImageMagick.tar.gz    # unpack the source package  
+cd ImageMagick-7.1.0-62        # navigate to unpacked folder; last two numbers may change depending on your version. check script output
+./configure --prefix=/path/to/R/lib/magick LDFLAGS='-L/path/to/R/lib/'   # Configure your installation to inside your project directory R lib
+
+make                           # install ImageMagick
+make install
+
+
+```
+
+
+5. Load CameraTrapDetectoR with the following code: `library(CameraTrapDetectoR)`. Respond "Yes" to the prompt to download additional torch software.
+6. Initiate a test model run to confirm model weights will download. We needed to remove and reinstall `gargle` in order for CameraTrapDetectoR to recognize credentials linking to model weight files.  
 
 You should now be able to run CameraTrapDetectoR in your remote environment!  
 
