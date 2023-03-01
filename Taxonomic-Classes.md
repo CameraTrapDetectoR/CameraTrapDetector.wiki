@@ -1,5 +1,48 @@
 If a species or family of interest is not listed here, reach out and let us know. Even better, collaborate with us to collect images on your class of interest so we can add it to the model!  
 
+## Family Model  
+
+List of taxonomic families currently classified by the family model (excluding vehicle and human):  
+
+* Sciuridae
+* Mustelidae
+* Ursidae
+* Corvidae
+* Turdidae
+* Canidae
+* Columbidae
+* Strigidae
+* Bovidae
+* Ardeidae
+* Leporidae
+* Cathartidae
+* Icteridae
+* Felidae
+* Odontophoridae
+* Cervidae
+* Tayassuidae
+* Procyonidae
+* Phasianidae
+* Equidae
+* Accipitridae
+* Iguanidae
+* Aramidae
+* Dasypodidae
+* Castoridae
+* Erethizontidae
+* Antilocapridae
+* Mephitidae
+* Didelphidae
+* Suidae
+
+
+***
+
+Confusion matrix of family model validation set:  
+![image](https://user-images.githubusercontent.com/54477812/222042418-02453537-f70c-487a-9159-3d012873f43f.png)
+
+
+
 ## Species Model
 
 List of current species classified by the CameraTrapDetectoR species model (excluding vehicle and human):  
@@ -79,7 +122,7 @@ List of current species classified by the CameraTrapDetectoR species model (excl
 ***
 
 
-Confusion Matrix of Validation Performance for Species Currently Classified in the Species Model of CameraTrapDetectoR:
+Confusion Matrix of Validation Performance for Species Currently Classified in the Species Model:
  
 
 ![image](https://user-images.githubusercontent.com/54477812/221895663-a9d6c359-004d-445b-8c04-613b7707343e.png)
