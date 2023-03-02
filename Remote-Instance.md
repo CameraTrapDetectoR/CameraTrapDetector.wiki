@@ -14,15 +14,37 @@ Make sure to set your cache directory, since this will house downloaded model we
 
 2. Launch an interactive RStudio Server session with R >=4.1.0 to install most dependencies.
 3. Check that your .Renviron file is configured properly by running the command: `.libPaths()` - you should see the path you entered in Step 1.
-4. Download the following source package files (.tar.gz file extensions) and move them into your R library folder: [udunits2](https://cran.r-project.org/web/packages/udunits2/index.html), [rlang v1.0.6](https://cran.r-project.org/web/packages/rlang/index.html), [lifecycle v1.0.3](https://cran.r-project.org/web/packages/lifecycle/index.html), [pkgload v1.3.2](https://cran.r-project.org/web/packages/pkgload/index.html). 
-5. Install these packages from source by selecting the Tools menu > Install Packages > Install from = Package Archive File > Browse > navigate to your R library > select the packages from Step 4. You will have to install one at a time.
-6. Install the packages `devtools` and `sf` package from the console or menu. Console command: `install.packages(c("devtools", "sf"))` or select Tools menu > Install Packages > Install from = Repository > start typing package name > Enter.  
-7. Separately build the magick package (to visualize detection bounding boxes) in the shell on a compute node using the following commands:
+4. Install the devtools package: `install.packages("devtools")`  
+5. Download the following source package files (.tar.gz file extensions) and move them into your R library folder: [udunits2](https://cran.r-project.org/web/packages/udunits2/index.html), [rlang v1.0.6](https://cran.r-project.org/web/packages/rlang/index.html), [lifecycle v1.0.3](https://cran.r-project.org/web/packages/lifecycle/index.html), [pkgload v1.3.2](https://cran.r-project.org/web/packages/pkgload/index.html). 
+6. Install the rest of the dependency 2packages from source by selecting the Tools menu > Install Packages > Install from = Package Archive File > Browse > navigate to your R library > select the packages from Step 4. You will have to install one at a time.
+7. Install the other dependency packages package from the console or menu. R console command: 
+```install.packages(c('torchvision', 'torch', 'torchvisionlib','shiny', 'shinyFiles', 'shinyBS', 
+                    'shinyjs', 'rappdirs', 'fs', 'operators', 'exifr', 'googledrive'))``` 
+or select Tools menu > Install Packages > Install from = Repository > start typing package name > Enter.  
+8. Get all relevant torch software by running this command in the R console:  
+```
+library(torch)
+```
+
+9. You will need to separately build the magick package (to visualize detection bounding boxes) which is a wrapper to the ImageMagick package. Download [ImageMagick.tar.gz](https://imagemagick.org/script/advanced-linux-installation.php) and move it into your R library. Enter the shell and follow the commands below:
 
 ```
-$ cd /path/to/project/R/lib  # navigate to your R lib
-$ module load miniconda      # load miniconda
-$ mamba create -p /path/to/project/R/lib r-magick  # create mamba environment to install r-magick package  
+$ cd /path/to/project/R/lib     # navigate to your R lib
+$ tar xvzf ImageMagick.tar.gz   # unpack the ImageMagick package
+$ cd ImageMagick-7.1.0-62       # enter the ImageMagick directory; may need to update version depending on your install
+$ ./configure --prefix=/project/dir/R/lib/magick LDFLAGS='-L/project/dir/R/lib'     # configure your install
+
+$ make                          # Install package
+$ make install 
+
+$ export PKG_CONFIG_PATH=/project/dir/R/lib/magick/lib/pkgconfig     # set configuration and lib paths
+$ export LD_LIBRARY_PATH=/project/dir/R/lib/magick/lib
+
+$ cd                                                                 # navigate back to home directory
+$ module load git                                                    # load git
+$ git clone https://github.com/ropensci/magick                       # download source code for R package
+$ module load r/4.2                                                  # load R
+
 ```
 Make sure you navigate to the parent library directory that houses the previously updated R packages. You will be prompted to agree to creating the environment in an exiting location and to accept some new package downloads - review this list to confirm your version of R is >=4.1. Accept both prompts.
 
