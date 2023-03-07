@@ -43,7 +43,7 @@ install_dependencies()
 
 ## Install for remote instance  
   
-If you are using CameraTrapDetectoR in an HPC environment, you will need to perform some additional steps for proper installation. See detailed installation instructions in the [Remote Instance wiki](https://github.com/CameraTrapDetectoR/CameraTrapDetectoR/wiki/Remote_Instance).  
+3/6/2023: CameraTrapDetectoR is currently undergoing final testing for installation and used in a high performance computing (HPC) environment. Please check back soon for detailed instructions; thanks for your patience!
 
 
 ## Troubleshooting  
