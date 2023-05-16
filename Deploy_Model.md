@@ -11,16 +11,16 @@ If you have organized your images in multiple folders, select the folder that *c
   
 ### model_type 
   
-This drop-down menu allows you to select which model you would like to run. CameraTrapDetectoR currently supports four different models. The **general** model predicts to the level of mammal, bird, human, and vehicle. The **family** model recognizes 33 unique taxonomic families listed in [Table 3](https://www.biorxiv.org/content/10.1101/2022.02.07.479461v1.full). The **species** model recognizes 75 unique taxonomic species listed in [Table 2](https://www.biorxiv.org/content/10.1101/2022.02.07.479461v1.full). The **pig_only** model outputs only two labels: *pig*, *not pig*; this model was developed for applications to feral swine research.  
+This drop-down menu allows you to select which model you would like to run. CameraTrapDetectoR supports four different model types. 
+* The **general** model predicts to the taxonomic class level of mammal and bird, and includes categories for vehicles, humans, and empty images. This model currently offers best performance at identifying empty images. Current version of the general model is V1. More details about the model can be found [here](https://data.nal.usda.gov/dataset/cameratrapdetector-general-model)
+* The **family** model predicts to the taxonomic family level. Current version of the family model is V1. More details about the model can be found [here](https://data.nal.usda.gov/dataset/cameratrapdetector-family-model)
+* The **species** model predicts to the taxonomic species level. Current version of the species model is V2. Version 1 can be used by specifying "species_v1" in your model argument. More details about the model can be found [here](https://data.nal.usda.gov/dataset/cameratrapdetector-species-model)
+* The **pig_only** model predicts wild pigs, and identifies all other detection . Current version of the pig model is V1. More details about the model can be found [here](https://data.nal.usda.gov/dataset/cameratrapdetector-pig-model)
 
 ### recursive 
   
 This **TRUE** / **FALSE** drop-down menu tells the program if it should search for images within all folders inside your selected data_dir. If you have images stored in different folders you wish to send to the model, select **TRUE**.  
 
-
-### redownload
-
-This **TRUE** / **FALSE** drop-down menu tells the application whether or not to download the latest model weights stored online. It is advisable to occasionally update your model this way in order to obtain the best-performing model. You may need to be disconnected from VPN in order to download new model weights.
   
 ### file_extensions
   
