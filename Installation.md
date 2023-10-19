@@ -6,18 +6,27 @@ devtools::install_github("CameraTrapDetectoR/CameraTrapDetectoR")
 ```
 Agree to update all necessary packages. 
 
+Before your first time using the models, we recommend manually loading the **ml-verse** packages to insure all necessary software has been downloaded:
+
+```
+library(torch)
+library(torchvision)
+```
+
+Agree to additional software downloads in the pop-up messages.
+
 ## Install from Source
 If you could not install package from github, follow these instructions to install from source
 
 ### Download CameraTrapDetectoR
-This [link](https://github.com/CameraTrapDetectoR/CameraTrapDetectoR/blob/main/CameraTrapDetectoR_0.3.0.zip) holds the latest version of the package. DO NOT unzip this folder. 
+This [link](https://github.com/CameraTrapDetectoR/CameraTrapDetectoR/blob/main/CameraTrapDetectoR_1.2.1.zip) holds the latest version of the package. DO NOT unzip this folder. 
 
 ### Install dependencies
 Copy this code and paste it into your console. It will install all necessary R packages
 ```
-install_dependencies <-function(packages=c('torchvision', 'torch', 'magick', 'googledrive', 'shiny', 
-                                           'shinyFiles', 'shinyBS', 'shinyjs', 'rappdirs', 'fs', 
-                                           'sf', 'operators', 'torchvisionlib', 'exifr')) {
+install_dependencies <-function(packages=c('dplyr', 'exiftoolr', 'fs', 'lubridate', 'magick',
+                                           'rappdirs', 'shiny', 'shinyBS', 'shinyFiles', 'shinyjs',
+                                           'stringr', 'torch', 'torchvision', 'torchvisionlib')) {
   cat(paste0("checking package installation on this computer"))
   libs<-unlist(list(packages))
   req<-unlist(lapply(libs,require,character.only=TRUE))
@@ -43,8 +52,7 @@ install_dependencies()
 
 ## Install for remote instance  
   
-3/6/2023: CameraTrapDetectoR is currently undergoing final testing for installation and used in a high performance computing (HPC) environment. Please check back soon for detailed instructions; thanks for your patience!
-
+Please visit the [model_training](https://github.com/CameraTrapDetectoR/model_training) repo for detailed setup instructions to run CameraTrapDetectoR from the command line locally or on high performance computing (HPC) environment.
 
 ## Troubleshooting  
 ### Update R  
