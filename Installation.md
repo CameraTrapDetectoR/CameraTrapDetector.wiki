@@ -11,6 +11,7 @@ Before your first time using the models, we recommend manually loading the **ml-
 ```
 library(torch)
 library(torchvision)
+library(torchvisionlib)
 ```
 
 Agree to additional software downloads in the pop-up messages.
