@@ -25,15 +25,19 @@ This **TRUE** / **FALSE** argument tells the program if it should search for ima
   
 ### file_extensions
   
-CameraTrapDetectoR currently supports the following file types: *.jpg*, *.png*, *.tif*, and *.pdf*. You can specify these file types by checking or unchecking the boxes on the Arguments menu. The model will ignore any files inside your data_dir that are not one of the accepted file types. More chosen file types does not penalize speed; if you want to guarantee all eligible images are run through the model, check all boxes.  
+CameraTrapDetectoR currently supports the following file types: *.jpg*, *.png*, *.tif*, and *.pdf*. The default is *.jpg*; additional options can be specified as a vector of character strings.
+
+In the Shiny app, specify these file types by checking or unchecking the boxes on the Arguments menu. 
+
+The model will ignore any files inside your data_dir that are not one of the accepted or selected file types.
 
 ### make_plots
   
-This  return copies of your images with boxes around its predictions in real time. If you would like to activate this option, select **TRUE**.  
+This **TRUE/FALSE** argument makes copies of your images with boxes drawn around predictions in real time. The default is **TRUE**.  
   
 ### plot_label  
   
-If you choose make prediction plots, you also have the option to label your predictions on the image. These labels are determined by the classes of your model_type.  
+This **TRUE/FALSE** argument adds predicted class labels to the plotted image copies. The default is **TRUE**. 
   
 ### output_dir  
   
