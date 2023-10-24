@@ -2,10 +2,11 @@ Details on each argument of the `deploy_model` function.
 
 ### data_dir     
 
-The first argument you need to specify is where on your machine CameraTrapDetectoR should look for your images. Click the **data_dir** button to open your file directory, then use the black arrows to the left of the folders to navigate to your image directory. Once you navigate to the folder that contains all your images, click the text on the left pane to select that folder.  
+This argument specifies where CameraTrapDetectoR should look for images. Please specify the full path as a character string.
+
+When using the R Shiny app, click the **data_dir** button to open your file directory, then use the black arrows to the left of the folders to navigate to your image directory. Once you navigate to the folder that contains all your images, click the text on the left pane to select that folder.  
   
 If you have organized your images in multiple folders, select the folder that *contains* all your separate image folders and set the recursive argument to **TRUE** so the model sees all your images. If you wish to only run images in a particular folder or sub-directory, make that selection carefully so you do not send extra images through the model.  
-  
   
 *Once you have set your data directory, you are able to run the model with all other arguments set at default values. However, we encourage you to consider your research questions and thoughtfully set the remaining arguments before running the model.*     
   
