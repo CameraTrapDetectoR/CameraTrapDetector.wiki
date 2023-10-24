@@ -20,7 +20,7 @@ Agree to additional software downloads in the pop-up messages.
 If you could not install package from github, follow these instructions to install from source
 
 ### Download CameraTrapDetectoR
-This [link](https://github.com/CameraTrapDetectoR/CameraTrapDetectoR/blob/main/CameraTrapDetectoR_1.2.1.zip) holds the latest version of the package. DO NOT unzip this folder. 
+This [link](https://github.com/CameraTrapDetectoR/CameraTrapDetectoR/blob/main/CameraTrapDetectoR_1.2.2.zip) holds the latest version of the package. DO NOT unzip this folder. 
 
 ### Install dependencies
 Copy this code and paste it into your console. It will install all necessary R packages
