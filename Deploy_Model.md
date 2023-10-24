@@ -66,6 +66,10 @@ This **TRUE** / **FALSE** argument gives the user the option to write model pred
 ### get_metadata
 
 This **TRUE** / **FALSE** argument gives the user the option to extract common image metadata tags while running the model. This information will be included in the *model_predictions.csv*
+
+### checkpoint_frequency
+
+Specify the number of images to run between saving a results checkpoint. Default is 10 images. 
   
 ### latitude & longitude  
   
