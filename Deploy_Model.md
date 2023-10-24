@@ -28,7 +28,7 @@ CameraTrapDetectoR currently supports the following file types: *.jpg*, *.png*, 
 
 ### make_plots
   
-CameraTrapDetectoR has the ability to return copies of your images with boxes around its predictions in real time. If you would like to activate this option, select **TRUE**.  
+This  return copies of your images with boxes around its predictions in real time. If you would like to activate this option, select **TRUE**.  
   
 ### plot_label  
   
@@ -40,11 +40,11 @@ This argument determines where your model output is stored. The default argument
      
 ### sample50  
   
-A large image data set will take a long time to run; you may want to check your model arguments on a smaller sample before committing to a full model run. In this testing process, set this argument to **TRUE**.    
+This **TRUE** / **FALSE** argument will run the model on a random sample of 50 images in the data_dir; default is **FALSE**. A large image data set will take a long time to run; you may want to test various model arguments on a smaller sample before committing to a full model run. 
    
 ### write_bbox_csv  
   
-Some users may want the placement and dimensions of predicted bounding boxes. Setting this argument to **TRUE** will return a .csv file in your output directory titled *predicted_bboxes*. This file has a separate row for each prediction with the following fields: full image path; predicted class; confidence in prediction;total predictions per image; and bounding box coordinates. Bounding box coordinates are given with (XMin, YMin) and (XMax, YMax) points corresponding to the upper left and lower right corners of the bounding box, in proportion to image size (i.e. coordinates are in the range [0, 1]).  
+This **TRUE/FALSE** argument gives the user the option to return a .csv file in the output directory titled *<model_type>_predicted_bboxes*. This file has a separate row for each prediction with the following fields: full image path; predicted class; confidence in prediction;total predictions per image; and bounding box coordinates. Bounding box coordinates are given with (XMin, YMin) and (XMax, YMax) points corresponding to the upper left and lower right corners of the bounding box, in proportion to image size (i.e. coordinates are in the range [0, 1]).  
 The file will contain all model predictions, even those below the chosen score_threshold.  
     
 ### score_threshold 
@@ -59,24 +59,13 @@ It is possible that predicted bounding boxes on the same image may overlap. Over
   
 If you use an overlap correction, this argument sets the proportion of overlapping area of two boxes for them to be returned as a single detection. An optimal overlap threshold will depend on your research questions and your images. You may want to run a small sample through the model using different overlap thresholds to determine what threshold is best for your data. You can either type in your selection between 0 and 0.99, or click the arrows to toggle by increments of 0.01.      
   
-### return_data_frame  
-  
-The model returns a prediction file as a .csv file in your output_dir named *model_predictions.csv* Even though you're running the model in R Shiny, you may want to review this output directly in R. If so, set this argument to **TRUE** and CameraTrapDetectoR will return a copy of your output directly in R as a data frame.     
+### write_metadata
 
-### prediction_format  
-  
-Your model output file can be delivered in two different formats: **long** or **wide**. The long format file contains one row for each predicted class per image, with five columns:  
- + **filename**: full pathway to to image  
- + **prediction**: predicted model class  
- + **confidence_in_pred**: confidence score for the prediction  
- + **count**: number of individuals detected for the predicted class in an image  
- + **certainty**: additional confidence measure with four possible values:  
-    - *no detection*: the model did not detect any objects in the image  
-    - *detection below score threshold*: the model made a prediction, but the confidence score was below your chosen [score threshold](#score). You may want to review this image manually, or lower your score threshold if many such predictions appear in your output.  
-    - *multiple predictions*: the model made multiple predictions above your set [score threshold](#score) for the object detected; the output only lists the prediction with the highest confidence score. You may want to review this image manually.  
-    - *single prediction*: this is the only prediction for the detected object above your score threshold.  
-  
-The wide format file contains one row for each image. The first column contains the full pathway to the image. The subsequent columns list all possible prediction classes from your chosen [model type](#model), including an **empty** column for no predictions. The value in each cell contains the number of individuals predicted for that class for that image. This format does not contain additional confidence information.     
+This **TRUE** / **FALSE** argument gives the user the option to write model predictions to image metadata. Four tags will be written representing predicted class, predicted count, confidence in prediction, and review status. The tag naming convention is model specific in the format (ex. **CTD_<model_version>_PredictedClass**) so predictions for multiple models can be written to the metadata.
+
+### get_metadata
+
+This **TRUE** / **FALSE** argument gives the user the option to extract common image metadata tags while running the model. This information will be included in the *model_predictions.csv*
   
 ### latitude & longitude  
   
