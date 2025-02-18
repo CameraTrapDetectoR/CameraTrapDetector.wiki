@@ -123,7 +123,8 @@ List of current species classified by the CameraTrapDetector species model (excl
 
 Confusion Matrix of Validation Performance for Species V3 Model:
 
-![image]
+![image](https://github.com/user-attachments/assets/5481d6af-dce4-435d-81ca-5498b40e2fd9)
+
 
 ***
 
