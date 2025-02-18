@@ -45,7 +45,7 @@ Confusion matrix of family model validation set:
 
 ## Species Model
 
-List of current species classified by the CameraTrapDetectoR species model (excluding vehicle and human):  
+List of current species classified by the CameraTrapDetector species model (excluding vehicle and human):  
  
 * American Badger
 * American Black Bear
@@ -121,8 +121,13 @@ List of current species classified by the CameraTrapDetectoR species model (excl
 
 ***
 
+Confusion Matrix of Validation Performance for Species V3 Model:
 
-Confusion Matrix of Validation Performance for Species Currently Classified in the Species Model:
+![image]
+
+***
+
+Confusion Matrix of Validation Performance for Species V2 Model:
  
 
 ![image](https://user-images.githubusercontent.com/54477812/221895663-a9d6c359-004d-445b-8c04-613b7707343e.png)
